@@ -1,0 +1,282 @@
+{
+  "E:\\my apps\\Router\\package.json": {
+    "mtime": 1782897857.9276767,
+    "ast_hash": "3c7869f48c776e00f9be34e75eb82ca1",
+    "semantic_hash": "3c7869f48c776e00f9be34e75eb82ca1"
+  },
+  "E:\\my apps\\Router\\tsconfig.json": {
+    "mtime": 1782897859.2029884,
+    "ast_hash": "85974d87161e12af44797128f0b806d2",
+    "semantic_hash": "85974d87161e12af44797128f0b806d2"
+  },
+  "E:\\my apps\\Router\\vitest.config.ts": {
+    "mtime": 1782899222.7389276,
+    "ast_hash": "69d371ac5731f3f79ace5185c9aa08b7",
+    "semantic_hash": "69d371ac5731f3f79ace5185c9aa08b7"
+  },
+  "E:\\my apps\\Router\\src\\index.ts": {
+    "mtime": 1782982654.9841247,
+    "ast_hash": "7f0536fd7d7a36621927cf6e3c5e1c0f",
+    "semantic_hash": "7f0536fd7d7a36621927cf6e3c5e1c0f"
+  },
+  "E:\\my apps\\Router\\src\\main.ts": {
+    "mtime": 1782987590.7379947,
+    "ast_hash": "53a7eecbf9cd72037b81d7a4bf5c98ae",
+    "semantic_hash": "53a7eecbf9cd72037b81d7a4bf5c98ae"
+  },
+  "E:\\my apps\\Router\\src\\api\\HTTPServer.ts": {
+    "mtime": 1782979558.0802503,
+    "ast_hash": "1889beac3302c6194ea0194d6811f314",
+    "semantic_hash": "1889beac3302c6194ea0194d6811f314"
+  },
+  "E:\\my apps\\Router\\src\\api\\index.ts": {
+    "mtime": 1782897948.6552198,
+    "ast_hash": "9ab53e0c49afbc247e4a4431b1a8f3f1",
+    "semantic_hash": "9ab53e0c49afbc247e4a4431b1a8f3f1"
+  },
+  "E:\\my apps\\Router\\src\\api\\OpenAICompatibleAPI.ts": {
+    "mtime": 1782988483.864062,
+    "ast_hash": "e57079e4d85978287891fdde8c838f44",
+    "semantic_hash": "e57079e4d85978287891fdde8c838f44"
+  },
+  "E:\\my apps\\Router\\src\\confidence\\ConfidenceEngine.ts": {
+    "mtime": 1782897938.74751,
+    "ast_hash": "69bab14ea81128bef6d4b57774770b52",
+    "semantic_hash": "69bab14ea81128bef6d4b57774770b52"
+  },
+  "E:\\my apps\\Router\\src\\confidence\\index.ts": {
+    "mtime": 1782897939.1031454,
+    "ast_hash": "627bf95ffae0b38b8075b2eeef250449",
+    "semantic_hash": "627bf95ffae0b38b8075b2eeef250449"
+  },
+  "E:\\my apps\\Router\\src\\consensus\\ConsensusEngine.ts": {
+    "mtime": 1782986185.7988393,
+    "ast_hash": "f8dca84be8a41895bfb495673a3a8e7d",
+    "semantic_hash": "f8dca84be8a41895bfb495673a3a8e7d"
+  },
+  "E:\\my apps\\Router\\src\\consensus\\DualBrainController.ts": {
+    "mtime": 1782986210.0812173,
+    "ast_hash": "42ad503418ff424fe3485b460558de47",
+    "semantic_hash": "42ad503418ff424fe3485b460558de47"
+  },
+  "E:\\my apps\\Router\\src\\consensus\\index.ts": {
+    "mtime": 1782898215.08048,
+    "ast_hash": "51bcc9303eff68c560fc2c0009b109cd",
+    "semantic_hash": "51bcc9303eff68c560fc2c0009b109cd"
+  },
+  "E:\\my apps\\Router\\src\\dataset\\DatasetRecorder.ts": {
+    "mtime": 1782899093.8905165,
+    "ast_hash": "0217d2208327192541bc6afad9c19557",
+    "semantic_hash": "0217d2208327192541bc6afad9c19557"
+  },
+  "E:\\my apps\\Router\\src\\dataset\\DatasetService.ts": {
+    "mtime": 1782899065.7282286,
+    "ast_hash": "b77482b5acd7d5f08e1defd2a2c46d8c",
+    "semantic_hash": "b77482b5acd7d5f08e1defd2a2c46d8c"
+  },
+  "E:\\my apps\\Router\\src\\dataset\\index.ts": {
+    "mtime": 1782899066.1854637,
+    "ast_hash": "de5f136ca6e92efea3798237bc9d9f53",
+    "semantic_hash": "de5f136ca6e92efea3798237bc9d9f53"
+  },
+  "E:\\my apps\\Router\\src\\engine\\CodingPipeline.ts": {
+    "mtime": 1782986120.4888656,
+    "ast_hash": "7bac5a4c5f7ce7b556d5216ac49c39ce",
+    "semantic_hash": "7bac5a4c5f7ce7b556d5216ac49c39ce"
+  },
+  "E:\\my apps\\Router\\src\\engine\\ExecutionEngine.ts": {
+    "mtime": 1782987555.3317003,
+    "ast_hash": "020751bd23bddcf7cadf1be336345014",
+    "semantic_hash": "020751bd23bddcf7cadf1be336345014"
+  },
+  "E:\\my apps\\Router\\src\\engine\\index.ts": {
+    "mtime": 1782898215.547801,
+    "ast_hash": "28fc4dba16573cb431aec414744afe68",
+    "semantic_hash": "28fc4dba16573cb431aec414744afe68"
+  },
+  "E:\\my apps\\Router\\src\\engine\\RolePrompts.ts": {
+    "mtime": 1782986103.3866036,
+    "ast_hash": "f4e778140150f198b23309341cab7aba",
+    "semantic_hash": "f4e778140150f198b23309341cab7aba"
+  },
+  "E:\\my apps\\Router\\src\\events\\EventBus.ts": {
+    "mtime": 1782897885.602369,
+    "ast_hash": "11b422069f40976e63c429f56e37df6a",
+    "semantic_hash": "11b422069f40976e63c429f56e37df6a"
+  },
+  "E:\\my apps\\Router\\src\\events\\index.ts": {
+    "mtime": 1782897886.0108373,
+    "ast_hash": "f1bdd6ad4356f8ff919c8aec69ac4374",
+    "semantic_hash": "f1bdd6ad4356f8ff919c8aec69ac4374"
+  },
+  "E:\\my apps\\Router\\src\\profiles\\index.ts": {
+    "mtime": 1782897904.4365945,
+    "ast_hash": "493613da4e44acf1372ad1d38bc4f330",
+    "semantic_hash": "493613da4e44acf1372ad1d38bc4f330"
+  },
+  "E:\\my apps\\Router\\src\\profiles\\PipelineProfiles.ts": {
+    "mtime": 1782897904.2774708,
+    "ast_hash": "628f41058d44cbb362ce845613b46eea",
+    "semantic_hash": "628f41058d44cbb362ce845613b46eea"
+  },
+  "E:\\my apps\\Router\\src\\providers\\truncateMessages.ts": {
+    "mtime": 1783153627.891296,
+    "ast_hash": "a15a91f79bd66303d28c904d86bd6b32",
+    "semantic_hash": "a15a91f79bd66303d28c904d86bd6b32"
+  },
+  "E:\\my apps\\Router\\src\\providers\\cerebras\\CerebrasAdapter.ts": {
+    "mtime": 1782988925.4735925,
+    "ast_hash": "4752da4a266b380376797b5567250ea5",
+    "semantic_hash": "4752da4a266b380376797b5567250ea5"
+  },
+  "E:\\my apps\\Router\\src\\providers\\cerebras\\index.ts": {
+    "mtime": 1782897973.0422194,
+    "ast_hash": "6dbfae8bff74e9f10d3e76ebbb9b0ce8",
+    "semantic_hash": "6dbfae8bff74e9f10d3e76ebbb9b0ce8"
+  },
+  "E:\\my apps\\Router\\src\\providers\\gemini\\GeminiAdapter.ts": {
+    "mtime": 1783153589.4939861,
+    "ast_hash": "cb7af9e836264a5cbb84d3eac17fc79e",
+    "semantic_hash": "cb7af9e836264a5cbb84d3eac17fc79e"
+  },
+  "E:\\my apps\\Router\\src\\providers\\gemini\\index.ts": {
+    "mtime": 1782899036.3579025,
+    "ast_hash": "fdee8f145140e6a109c2c72cad07b505",
+    "semantic_hash": "fdee8f145140e6a109c2c72cad07b505"
+  },
+  "E:\\my apps\\Router\\src\\providers\\groq\\GroqAdapter.ts": {
+    "mtime": 1782988861.862851,
+    "ast_hash": "d3cd351f87dce24a3d579c5c0e138403",
+    "semantic_hash": "d3cd351f87dce24a3d579c5c0e138403"
+  },
+  "E:\\my apps\\Router\\src\\providers\\groq\\index.ts": {
+    "mtime": 1782899025.8434172,
+    "ast_hash": "abf8e754a0e817d351311f444d8f72a6",
+    "semantic_hash": "abf8e754a0e817d351311f444d8f72a6"
+  },
+  "E:\\my apps\\Router\\src\\providers\\mistral\\index.ts": {
+    "mtime": 1782899051.2600327,
+    "ast_hash": "4aae7275ca5385dbf794a9f73f51af7b",
+    "semantic_hash": "4aae7275ca5385dbf794a9f73f51af7b"
+  },
+  "E:\\my apps\\Router\\src\\providers\\mistral\\MistralAdapter.ts": {
+    "mtime": 1782988885.2120495,
+    "ast_hash": "3b57e9c04daf68226ebb86d3b6ad2ca5",
+    "semantic_hash": "3b57e9c04daf68226ebb86d3b6ad2ca5"
+  },
+  "E:\\my apps\\Router\\src\\providers\\nvidia\\index.ts": {
+    "mtime": 1782899045.0927005,
+    "ast_hash": "64031aef41f427e53109cc3641ff084d",
+    "semantic_hash": "64031aef41f427e53109cc3641ff084d"
+  },
+  "E:\\my apps\\Router\\src\\providers\\nvidia\\NvidiaAdapter.ts": {
+    "mtime": 1782988907.6557703,
+    "ast_hash": "3603ee36e1b14352192bb91cd727deb8",
+    "semantic_hash": "3603ee36e1b14352192bb91cd727deb8"
+  },
+  "E:\\my apps\\Router\\src\\registry\\CapabilityRegistry.ts": {
+    "mtime": 1782897899.512978,
+    "ast_hash": "8a3503d35092452fb034553d645f357a",
+    "semantic_hash": "8a3503d35092452fb034553d645f357a"
+  },
+  "E:\\my apps\\Router\\src\\registry\\index.ts": {
+    "mtime": 1782898216.0724711,
+    "ast_hash": "c9de09f918222c2b5217e231b31ef3fc",
+    "semantic_hash": "c9de09f918222c2b5217e231b31ef3fc"
+  },
+  "E:\\my apps\\Router\\src\\registry\\ModelDiscoveryScheduler.ts": {
+    "mtime": 1782899010.9196372,
+    "ast_hash": "a4d55ced5317a68b700f840a7935eb68",
+    "semantic_hash": "a4d55ced5317a68b700f840a7935eb68"
+  },
+  "E:\\my apps\\Router\\src\\router\\BrainRouter.ts": {
+    "mtime": 1782988058.7845588,
+    "ast_hash": "c8be33915b298486451af84b6eeebaee",
+    "semantic_hash": "c8be33915b298486451af84b6eeebaee"
+  },
+  "E:\\my apps\\Router\\src\\router\\index.ts": {
+    "mtime": 1782897920.6149812,
+    "ast_hash": "85c4984ae765cc4b532ebb88d3409602",
+    "semantic_hash": "85c4984ae765cc4b532ebb88d3409602"
+  },
+  "E:\\my apps\\Router\\src\\router\\LoadBalancer.ts": {
+    "mtime": 1782897910.4069152,
+    "ast_hash": "6bd305cca301d764873c9e80a5a12cc4",
+    "semantic_hash": "6bd305cca301d764873c9e80a5a12cc4"
+  },
+  "E:\\my apps\\Router\\src\\router\\RetryPolicy.ts": {
+    "mtime": 1782981662.1979532,
+    "ast_hash": "2aa5638c57bc8427f7e91b31696f6920",
+    "semantic_hash": "2aa5638c57bc8427f7e91b31696f6920"
+  },
+  "E:\\my apps\\Router\\src\\router\\RouterEngine.ts": {
+    "mtime": 1782987547.036157,
+    "ast_hash": "19cc9bb4d8996d4b161f500fb126adc1",
+    "semantic_hash": "19cc9bb4d8996d4b161f500fb126adc1"
+  },
+  "E:\\my apps\\Router\\src\\state\\CacheService.ts": {
+    "mtime": 1782898211.4364085,
+    "ast_hash": "f18e7a532d9f4e7dcee81afea59849c8",
+    "semantic_hash": "f18e7a532d9f4e7dcee81afea59849c8"
+  },
+  "E:\\my apps\\Router\\src\\state\\index.ts": {
+    "mtime": 1782898214.718578,
+    "ast_hash": "9cb0a949a34173b03191f1f6850c5c17",
+    "semantic_hash": "9cb0a949a34173b03191f1f6850c5c17"
+  },
+  "E:\\my apps\\Router\\src\\state\\StateTracker.ts": {
+    "mtime": 1782898238.6250436,
+    "ast_hash": "f36929f70964a8cabc0f82120f7f96f4",
+    "semantic_hash": "f36929f70964a8cabc0f82120f7f96f4"
+  },
+  "E:\\my apps\\Router\\src\\state\\TelemetryLedger.ts": {
+    "mtime": 1782899152.5251653,
+    "ast_hash": "4abf41747710731728462f049b6705a3",
+    "semantic_hash": "4abf41747710731728462f049b6705a3"
+  },
+  "E:\\my apps\\Router\\src\\types\\audio.ts": {
+    "mtime": 1782897871.8227441,
+    "ast_hash": "2b85f5cf307e0e493080287439bc6c8c",
+    "semantic_hash": "2b85f5cf307e0e493080287439bc6c8c"
+  },
+  "E:\\my apps\\Router\\src\\types\\chat.ts": {
+    "mtime": 1782988563.8122716,
+    "ast_hash": "3fb22a271f9d7c0c7bf7f02e3401c161",
+    "semantic_hash": "3fb22a271f9d7c0c7bf7f02e3401c161"
+  },
+  "E:\\my apps\\Router\\src\\types\\embedding.ts": {
+    "mtime": 1782897869.3156986,
+    "ast_hash": "e103809cbb473ef6b3aff1f58d104556",
+    "semantic_hash": "e103809cbb473ef6b3aff1f58d104556"
+  },
+  "E:\\my apps\\Router\\src\\types\\index.ts": {
+    "mtime": 1782897877.8605907,
+    "ast_hash": "675a6e8a1bfeac50da5a0776451cddfa",
+    "semantic_hash": "675a6e8a1bfeac50da5a0776451cddfa"
+  },
+  "E:\\my apps\\Router\\src\\types\\provider.ts": {
+    "mtime": 1782897875.1513932,
+    "ast_hash": "046401a8e8c889fa5b987ab77c31f266",
+    "semantic_hash": "046401a8e8c889fa5b987ab77c31f266"
+  },
+  "E:\\my apps\\Router\\src\\types\\router.ts": {
+    "mtime": 1782982164.1514354,
+    "ast_hash": "a8e9b5138c28a584dd55f588f409e294",
+    "semantic_hash": "a8e9b5138c28a584dd55f588f409e294"
+  },
+  "E:\\my apps\\Router\\src\\types\\vision.ts": {
+    "mtime": 1782898015.137479,
+    "ast_hash": "9036bba873ce354d4b0c1166ea31a2bb",
+    "semantic_hash": "9036bba873ce354d4b0c1166ea31a2bb"
+  },
+  "E:\\my apps\\Router\\src\\__tests__\\integration.test.ts": {
+    "mtime": 1782974877.9053824,
+    "ast_hash": "9775f8ae8b55aeac5329be23a3abe5fe",
+    "semantic_hash": "9775f8ae8b55aeac5329be23a3abe5fe"
+  },
+  "E:\\my apps\\Router\\src\\__tests__\\server.test.ts": {
+    "mtime": 1783155611.6159556,
+    "ast_hash": "a863d7a17bda73176884e49956c450cf",
+    "semantic_hash": "a863d7a17bda73176884e49956c450cf"
+  }
+}

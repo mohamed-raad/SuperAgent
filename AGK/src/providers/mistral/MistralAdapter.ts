@@ -1,0 +1,127 @@
+import type {
+  ProviderAdapter, ChatInput, ChatOutput, StreamChunk,
+  EmbeddingInput, EmbeddingOutput, VisionInput, VisionOutput,
+  AudioInput, AudioOutput, DiscoveredModel, HealthStatus, LiveQuotas, ToolRegistry,
+} from "../../types/index.js";
+import { truncateMessages } from "../truncateMessages.js";
+
+const KNOWN_MISTRAL_MODELS = new Set([
+  "mistral-medium-latest", "mistral-small-latest", "mistral-large-latest",
+  "codestral-latest", "pixtral-large-latest", "mistral-embed",
+]);
+
+export class MistralAdapter implements ProviderAdapter {
+  private apiKey: string;
+  private modelName: string;
+
+  constructor(apiKey: string, modelName = "mistral-medium-latest") {
+    this.apiKey = apiKey;
+    this.modelName = modelName;
+  }
+
+  private resolveModel(inputModel?: string): string {
+    if (inputModel && KNOWN_MISTRAL_MODELS.has(inputModel)) return inputModel;
+    return this.modelName;
+  }
+
+  async chat(input: ChatInput): Promise<ChatOutput> {
+    const model = this.resolveModel(input.model);
+    const truncated = { ...input, messages: truncateMessages(input.messages) };
+    const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      method: "POST",
+      headers: this.headers(),
+      body: JSON.stringify({ ...truncated, model, stream: false }),
+    });
+    if (!response.ok) throw new Error(`Mistral API error: ${response.status} ${await response.text()}`);
+    return response.json() as Promise<ChatOutput>;
+  }
+
+  async stream(input: ChatInput): Promise<AsyncIterable<StreamChunk>> {
+    const model = this.resolveModel(input.model);
+    const truncated = { ...input, messages: truncateMessages(input.messages) };
+    const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      method: "POST",
+      headers: this.headers(),
+      body: JSON.stringify({ ...truncated, model, stream: true }),
+    });
+    if (!response.ok) throw new Error(`Mistral stream error: ${response.status}`);
+    return this.iterateSSE(response);
+  }
+
+  async embeddings(input: EmbeddingInput): Promise<EmbeddingOutput> {
+    const response = await fetch("https://api.mistral.ai/v1/embeddings", {
+      method: "POST",
+      headers: this.headers(),
+      body: JSON.stringify({ ...input, model: "mistral-embed" }),
+    });
+    if (!response.ok) throw new Error(`Mistral embeddings error: ${response.status}`);
+    return response.json() as Promise<EmbeddingOutput>;
+  }
+
+  async vision(input: VisionInput): Promise<VisionOutput> {
+    const response = await fetch("https://api.mistral.ai/v1/chat/completions", {
+      method: "POST",
+      headers: this.headers(),
+      body: JSON.stringify({ ...input, model: "pixtral-large-latest" }),
+    });
+    if (!response.ok) throw new Error(`Mistral vision error: ${response.status}`);
+    return response.json() as Promise<VisionOutput>;
+  }
+
+  async audio(_input: AudioInput): Promise<AudioOutput> {
+    throw new Error("Mistral audio not implemented");
+  }
+
+  async models(): Promise<DiscoveredModel[]> {
+    const response = await fetch("https://api.mistral.ai/v1/models", { headers: this.headers() });
+    if (!response.ok) throw new Error(`Mistral models error: ${response.status}`);
+    const data = (await response.json()) as { data: Array<{ id: string }> };
+    return data.data.map(m => ({
+      id: m.id, provider: "mistral", context_window: 131072,
+      supports_vision: true, supports_tools: true, supports_streaming: true,
+      supports_structured_output: true, supports_thinking: false,
+      input_price_per_1k: 0, output_price_per_1k: 0,
+    }));
+  }
+
+  async health(): Promise<HealthStatus> {
+    const start = Date.now();
+    try {
+      const response = await fetch("https://api.mistral.ai/v1/models", { headers: this.headers() });
+      return { online: response.ok, latency_ms: Date.now() - start, last_check: Date.now(), error_rate: 0, consecutive_failures: 0 };
+    } catch {
+      return { online: false, latency_ms: Date.now() - start, last_check: Date.now(), error_rate: 1, consecutive_failures: 1 };
+    }
+  }
+
+  async limits(): Promise<LiveQuotas> {
+    return { rpm_remaining: 30, tpm_remaining: 50000, rpd_remaining: 1000, rpm_limit: 30, tpm_limit: 50000, rpd_limit: 1000 };
+  }
+
+  async tools(): Promise<ToolRegistry> {
+    return { tools: ["function_calling"], supports_parallel_tool_calls: true, max_tool_calls_per_turn: 10 };
+  }
+
+  private headers(): Record<string, string> {
+    return { "Authorization": `Bearer ${this.apiKey}`, "Content-Type": "application/json" };
+  }
+
+  private async *iterateSSE(response: Response): AsyncGenerator<StreamChunk> {
+    const body = response.body;
+    if (!body) throw new Error("No response body");
+    const reader = body.getReader();
+    const decoder = new TextDecoder();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const text = decoder.decode(value, { stream: true });
+      for (const line of text.split("\n")) {
+        if (line.startsWith("data: ")) {
+          const data = line.slice(6).trim();
+          if (data === "[DONE]") return;
+          try { yield JSON.parse(data) as StreamChunk; } catch { /* skip */ }
+        }
+      }
+    }
+  }
+}

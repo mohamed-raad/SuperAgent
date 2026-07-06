@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+*.whl
+
+# Node
+node_modules/
+out/
+dist-electron/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+*.pem
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.debug
+
+# Data
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+data/interactions/
+superagent/skills/learned/
+
+# Docker
+docker-data/

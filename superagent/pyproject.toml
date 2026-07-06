@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77.0,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "superagent"
+version = "0.1.0"
+description = "Unified AI Agent — hermes-agent + odysseus + openclaw channels + AGK orchestration"
+requires-python = ">=3.11,<3.14"
+license = { text = "MIT" }
+
+dependencies = [
+    "httpx>=0.28.1,<1",
+    "python-dotenv>=1.0.0,<2",
+    "pyyaml>=6.0.0,<7",
+    "pydantic>=2.13.0,<3",
+    "rich>=14.0.0,<15",
+    "jinja2>=3.1.0,<4",
+    "uvicorn[standard]>=0.24.0,<1",
+    "fastapi>=0.104.0,<1",
+    "python-multipart>=0.0.9,<1",
+    "websockets>=15.0.0,<16",
+    "aiofiles>=24.0.0,<25",
+    "packaging>=24.0,<25",
+    "icalendar>=6.0.0,<7",
+    "caldav>=2.0.0,<3",
+]
+
+[project.scripts]
+superagent = "superagent.main:main"
+
+[tool.setuptools.packages.find]
+include = ["superagent*"]

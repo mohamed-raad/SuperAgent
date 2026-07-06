@@ -1,0 +1,28 @@
+# SuperAgent Configuration
+agent:
+  name: SuperAgent
+  model: AGK
+  personality: Helpful, concise, and capable AI assistant.
+  max_iterations: 30
+  context_window: 32000
+
+memory:
+  layers:
+    - session_search
+    - vector_store
+    - graph_store
+    - wiki_vault
+    - llm_wiki_cache
+
+agk:
+  base_url: http://localhost:8080
+  auto_start: false
+  health_check_interval: 30
+
+channels:
+  enabled:
+    - cli
+
+web:
+  host: 127.0.0.1
+  port: 8080
