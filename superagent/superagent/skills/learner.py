@@ -7,6 +7,7 @@ as SKILL.md files in the skills directory and injected into future prompts.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -127,12 +128,14 @@ class InteractionStore:
 
 
 class SkillCurator:
-    def __init__(self, skills_dir: str | Path | None = None):
+    def __init__(self, skills_dir: str | Path | None = None, store_dir: str | Path | None = None):
         if skills_dir is None:
             skills_dir = Path(__file__).resolve().parent.parent / "skills" / "learned"
         self._skills_dir = Path(skills_dir)
         self._skills_dir.mkdir(parents=True, exist_ok=True)
-        self._store = InteractionStore()
+        if store_dir is None:
+            store_dir = self._skills_dir.parent.parent / "data"
+        self._store = InteractionStore(store_dir=store_dir)
         self._min_observations = 3
         self._min_confidence = 0.4
 
@@ -226,11 +229,22 @@ class SkillCurator:
             return
         self._save_skill(template)
         logger.info(f"Created skill '{template.name}' (confidence {template.confidence:.2f})")
-        global_bus.emit("skill.created", {
-            "name": template.name,
-            "category": template.category,
-            "confidence": template.confidence,
-        })
+        try:
+            loop = asyncio.get_event_loop()
+            if loop.is_running():
+                loop.create_task(global_bus.emit("skill.created", {
+                    "name": template.name,
+                    "category": template.category,
+                    "confidence": template.confidence,
+                }))
+            else:
+                asyncio.run(global_bus.emit("skill.created", {
+                    "name": template.name,
+                    "category": template.category,
+                    "confidence": template.confidence,
+                }))
+        except RuntimeError:
+            pass
 
     def _load_skill(self, name: str) -> SkillTemplate | None:
         skill_file = self._skills_dir / name / "SKILL.md"
@@ -312,4 +326,6 @@ class SkillCurator:
         return "## Learned Skills\n" + "\n\n".join(parts)
 
 
-global_curator = SkillCurator()
+global_curator = SkillCurator(
+    store_dir=Path(__file__).resolve().parent.parent / "data"
+)

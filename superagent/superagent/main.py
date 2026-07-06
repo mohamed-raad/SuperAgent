@@ -71,10 +71,19 @@ def _init_system():
     from .core.tool_registry import discover_tools
     from .init_memory import init_memory_system
     from .skills.manager import global_skill_manager
+    from .skills.learner import global_curator
+    from .core.event_bus import global_bus
 
     discover_tools()
     init_memory_system()
     global_skill_manager.discover()
+
+    try:
+        learned = global_curator.list_skills()
+        if learned:
+            logger.info(f"Learned skills: {len(learned)}")
+    except Exception:
+        pass
 
 
 def _run_chat():
@@ -83,10 +92,13 @@ def _run_chat():
     from .memory.orchestrator import global_orchestrator
     from .skills.manager import global_skill_manager
 
+    from .skills.learner import global_curator
+
     agent = Agent(
         AgentConfig(),
         memory_orchestrator=global_orchestrator,
         skill_manager=global_skill_manager,
+        skill_curator=global_curator,
     )
 
     print("SuperAgent interactive chat. Type /exit to quit, /help for commands.")
